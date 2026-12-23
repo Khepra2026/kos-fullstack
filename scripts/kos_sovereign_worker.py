@@ -42,7 +42,7 @@ def traiter(row):
     ctx="\n\n".join("[%d] (%s) %s"%(i,r.get("source_org"),r["content"][:800])
                     for i,r in enumerate(rows,1))
     prompt=("Reponds en francais uniquement a partir des sources. "
-            "N'invente aucun montant, date ou reference. Si absent, dis-le.\n\n"
+            "N'invente aucun montant, date ou reference. Reprends unite et reference exacte si presentes. Si absent, dis-le.\n\n"
             "SOURCES:\n"+ctx+"\n\nQUESTION: "+q)
     d=ollama("/api/generate",{"model":LLM,"prompt":prompt,"stream":False,
              "options":{"temperature":0.1,"num_ctx":4096,"num_predict":300}})
@@ -54,7 +54,7 @@ def boucle(once=False):
     while True:
         s,rows=req("/rest/v1/kos_rag_requests?status=eq.pending&order=created_at&limit=1")
         if s!=200:
-            print("POLL_GAP",s,str(rows)[:200],flush=True);time.sleep(10)
+            print("POLL_GAP",s,str(rows)[:200],flush=True);sys.exit(1) if once else time.sleep(10)
         elif rows:
             row=rows[0]
             s,claimed=req("/rest/v1/kos_rag_requests?id=eq.%s&status=eq.pending"%row["id"],
@@ -73,3 +73,4 @@ def boucle(once=False):
             time.sleep(5)
 if __name__=="__main__":
     boucle(once="--once" in sys.argv)
+
