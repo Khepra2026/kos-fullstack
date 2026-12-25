@@ -1,4 +1,4 @@
-$DOMAINS = @("khepraexperts.com","www.khepraexperts.com","api.khepraexperts.com","kos.khepraexperts.com","app.khepraexperts.com")
+$DOMAINS = @("khepraexperts.com","www.khepraexperts.com","app.khepraexperts.com")
 $logFile = "reports/dns-$(Get-Date -Format 'yyyy-MM-dd').log"
 "=== KHEpra DNS Audit $(Get-Date) ===" | Tee-Object $logFile
 foreach($d in $DOMAINS){

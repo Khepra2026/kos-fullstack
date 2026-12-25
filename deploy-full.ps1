@@ -38,7 +38,7 @@ if($Prod){
   if(Test-Path "wrangler.toml"){
     npx wrangler pages deploy .next --project-name=kos-khepraexperts --branch=main
   }
-  Write-Host "✅ DEPLOY PROD OK - kos.khepraexperts.com" -ForegroundColor Green
+  Write-Host "✅ DEPLOY PROD OK - app.khepraexperts.com" -ForegroundColor Green
 } else {
   Write-Host "[3] DEV MODE" -ForegroundColor Yellow
   npm run dev
@@ -53,7 +53,7 @@ evidence_id: $evidence_id
 APIs: 14/14 REAL DATA ✅ - LIVE VERIFIED
 Hubs: 14/14 100/100 ✅ - LIVE VERIFIED
 Anti-Mock: REAL DATA evidence_id $evidence_id ✅
-Domain principal: https://kos.khepraexperts.com 100/100 HSTS True ✅
+Domain principal: https://app.khepraexperts.com 100/100 HSTS True ✅
 HSTS: max-age=63072000; includeSubDomains; preload ✅
 X-Frame: DENY ✅
 Gateway: 100/100 ✅

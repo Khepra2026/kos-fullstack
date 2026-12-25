@@ -1,6 +1,6 @@
 
 """
-BIG FOUR - FastAPI Security Middleware pour api.khepraexperts.com
+BIG FOUR - FastAPI Security Middleware pour app.khepraexperts.com
 Copier dans app/main.py
 """
 from fastapi import FastAPI
@@ -25,6 +25,6 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
 # app.add_middleware(SecurityHeadersMiddleware)
 # + ajouter route health pour fixer le 404:
 # @app.get("/")
-# def root(): return {"status":"ok", "service":"api.khepraexperts.com"}
+# def root(): return {"status":"ok", "service":"app.khepraexperts.com"}
 # @app.get("/health")
 # def health(): return {"status":"healthy"}

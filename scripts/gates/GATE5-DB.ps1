@@ -1,5 +1,5 @@
 # Vérif Supabase RLS via API
-$domain="kos.khepraexperts.com"
+$domain="app.khepraexperts.com"
 try{
  $h=Invoke-RestMethod "https://$domain/api/health" -TimeoutSec 10
  "Supabase Host: $($h.debug.url_host)" | Set-Content ..\evidence\GATE5-DB\GATE5-RLS-CHECK.txt -Encoding utf8

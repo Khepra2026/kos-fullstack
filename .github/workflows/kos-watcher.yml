@@ -26,7 +26,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  KOS_URL: "https://kos.khepraexperts.com/"
+  KOS_URL: "https://app.khepraexperts.com/"
   READDY_URL: "https://khepraexperts.com/"
   APP_URL: "https://app.khepraexperts.com/"
 

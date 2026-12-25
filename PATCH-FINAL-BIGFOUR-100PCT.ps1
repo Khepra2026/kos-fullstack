@@ -354,7 +354,7 @@ if(-not $PrevVersion){ $PrevVersion=$releases[1].ImageRef }
 Write-Host "Rollback to $PrevVersion"
 flyctl deploy --image $PrevVersion --strategy immediate
 1..10 | ForEach-Object {
-  try{ $r=Invoke-RestMethod -Uri "https://kos-khepraexperts.fly.dev/api/ready" -TimeoutSec 5; if($r.status -eq "ready"){ Write-Host "READY OK" -ForegroundColor Green; exit 0 } } catch {}
+  try{ $r=Invoke-RestMethod -Uri "https://app.khepraexperts.com/api/ready" -TimeoutSec 5; if($r.status -eq "ready"){ Write-Host "READY OK" -ForegroundColor Green; exit 0 } } catch {}
   Start-Sleep 3
 }
 exit 1
@@ -382,7 +382,7 @@ Add-Check "Dockerfile.hardened" (Test-Path "$RepoPath\Dockerfile.hardened")
 
 Write-Host "`n=== LIVE CHECK ===" -ForegroundColor Cyan
 try{
-  $r = Invoke-RestMethod -Uri "https://kos-khepraexperts.fly.dev/api/ready" -TimeoutSec 10
+  $r = Invoke-RestMethod -Uri "https://app.khepraexperts.com/api/ready" -TimeoutSec 10
   Add-Check "LIVE /api/ready 200" ($r.status -eq "ready" -or $r.db -eq "ok") ($r | ConvertTo-Json -Compress)
 } catch { Write-Host "[WARN] Live unreachable now, will be ok after deploy: $_" -ForegroundColor Yellow }
 
@@ -404,5 +404,5 @@ git commit -m "BIGFOUR-FINAL-100PCT: health real, security, RAG guardrails, cost
 `$gitSha = git rev-parse HEAD
 `$buildTime = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ")
 fly deploy --build-arg GIT_SHA=`$gitSha --build-arg BUILD_TIME=`$buildTime -c fly.toml
-curl.exe -i https://kos-khepraexperts.fly.dev/api/ready
+curl.exe -i https://app.khepraexperts.com/api/ready
 "@

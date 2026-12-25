@@ -2,7 +2,7 @@ import requests
 urls = [
     'https://khepraexperts.com/',
     'https://khepraexperts.com/trust-center',
-    'https://api.khepraexperts.com/',
+    'https://app.khepraexperts.com/',
     'https://kos-gateway-prod.khepra-experts.workers.dev'
 ]
 for url in urls:

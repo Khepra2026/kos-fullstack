@@ -3,7 +3,7 @@ $baseDir = if ($PSScriptRoot) { $PSScriptRoot } else { "C:\Users\essoc\kos-fulls
 Set-Location $baseDir
 $configPath = Join-Path $baseDir "00-Config.ps1"
 if (Test-Path $configPath) {. $configPath }
-if (-not $Global:KOSConfig.ApiBase) { $Global:KOSConfig.ApiBase = "https://api.khepraexperts.com" }
+if (-not $Global:KOSConfig.ApiBase) { $Global:KOSConfig.ApiBase = "https://app.khepraexperts.com" }
 if (-not (Get-Command Write-KOSLog -ErrorAction SilentlyContinue)) {
     function Write-KOSLog { param([string]$Message); $ts=Get-Date -Format "yyyy-MM-dd HH:mm:ss"; $line="[$ts] $Message"; Write-Host $line -ForegroundColor Cyan; try { $line | Out-File -Append -FilePath $Global:KOSConfig.LogPath -Encoding utf8 } catch {} }
 }

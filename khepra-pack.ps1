@@ -3,9 +3,9 @@
 
 param([string]$Action = "check")
 
-$API_URL = "https://api.khepraexperts.com"
-$API_FALLBACK = "https://api-azure-two-15.vercel.app"
-$FRONT_URL = "https://kos.khepraexperts.com"
+$API_URL = "https://app.khepraexperts.com"
+$API_FALLBACK = $API_URL # alias: plus de fallback distinct
+$FRONT_URL = $API_URL # alias: front et api meme domaine
 $API_DIR = "C:\Users\essoc\Downloads\api"
 $FRONT_DIR = "C:\Users\essoc\khepra-work\kos-fullstack\frontend"
 

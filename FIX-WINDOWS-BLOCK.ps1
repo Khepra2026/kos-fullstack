@@ -99,4 +99,4 @@ Write-Host "`n=== FIX DONE ===" -ForegroundColor Green
 Write-Host "Maintenant:"
 Write-Host "  fly config validate"
 Write-Host "  fly deploy --strategy=canary -a kos-khepraexperts"
-Write-Host "  Invoke-WebRequest https://kos-khepraexperts.fly.dev/api/healthz | Select StatusCode, Content"
+Write-Host "  Invoke-WebRequest https://app.khepraexperts.com/api/healthz | Select StatusCode, Content"

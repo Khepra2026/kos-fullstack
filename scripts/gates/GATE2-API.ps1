@@ -1,4 +1,4 @@
-$domain="kos.khepraexperts.com"
+$domain="app.khepraexperts.com"
 $apis=@("/api/agents","/api/ao","/api/automations","/api/cron/bceao","/api/funding","/api/funding-hub/assessment","/api/health","/api/observatoires","/api/rag/status","/api/social/publish","/api/trust-center","/api/veille","/api/watchers","/api/wranglers")
 $report=@(); $report+="=== GATE 2 - API SURFACE ==="
 foreach($a in $apis){

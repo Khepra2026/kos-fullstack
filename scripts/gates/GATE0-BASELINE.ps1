@@ -1,5 +1,5 @@
-$domain="kos.khepraexperts.com"
-$apiDomain="api.khepraexperts.com"
+$domain="app.khepraexperts.com"
+$apiDomain=$domain # alias: plus de domaine api distinct
 $report=@()
 $report+="=== GATE 0 - INVENTAIRE BASELINE $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') ==="
 $report+="evidence_id: 04288af8-5153-4fb5-bdfa-0fb0541707dd"

@@ -1,4 +1,4 @@
-// Neutralized 2026-12-25: dead DNS targets api/kos.khepraexperts.com eliminated.
+// Neutralized 2026-12-25: dead DNS targets eliminated.
 // Original implementation preserved in evidence/backup-functions-20261225 (local).
 Deno.serve(() =>
   new Response(JSON.stringify({ error: "gone", reason: "eliminated_dead_endpoint" }), {

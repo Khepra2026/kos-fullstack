@@ -1,5 +1,5 @@
 # Benchmark réglementaire BCEAO
-$domain="kos.khepraexperts.com"
+$domain="app.khepraexperts.com"
 $benchmark=@(
  @{q="Seuil déclaration LBC/FT BCEAO UEMOA"; expected="15M XOF"; juridiction="UEMOA"},
  @{q="Instruction BCEAO LBC/FT 01/2026"; expected="Article 12"; juridiction="UEMOA"},

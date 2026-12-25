@@ -29,16 +29,16 @@ foreach($f in $evidenceFiles){
 }
 if($content -match "evidence_id"){ Write-Host "✅ Anti-Mock REAL DATA evidence_id = TRUE" -ForegroundColor Green }
 
-# 4. Domain principal kos.khepraexperts.com HSTS 100/100
-Write-Host "`n[4] Domain: kos.khepraexperts.com 100/100 HSTS True ?" -ForegroundColor Yellow
+# 4. Domain principal app.khepraexperts.com HSTS 100/100
+Write-Host "`n[4] Domain: app.khepraexperts.com 100/100 HSTS True ?" -ForegroundColor Yellow
 try {
-  $resp = Invoke-WebRequest -Uri "https://kos.khepraexperts.com" -Method Head -UseBasicParsing -TimeoutSec 10
+  $resp = Invoke-WebRequest -Uri "https://app.khepraexperts.com" -Method Head -UseBasicParsing -TimeoutSec 10
   $hsts = $resp.Headers["Strict-Transport-Security"]
   $xframe = $resp.Headers["X-Frame-Options"]
   Write-Host "HSTS Header: $hsts" -ForegroundColor White
   Write-Host "X-Frame: $xframe" -ForegroundColor White
   if($hsts -match "max-age=63072000" -and $hsts -match "includeSubDomains" -and $hsts -match "preload"){
-    Write-Host "✅ Domain kos.khepraexperts.com HSTS 100/100 = TRUE" -ForegroundColor Green
+    Write-Host "✅ Domain app.khepraexperts.com HSTS 100/100 = TRUE" -ForegroundColor Green
   } else { Write-Host "⚠️ HSTS présent mais pas preload - à fixer sur Vercel" -ForegroundColor Yellow }
 } catch { Write-Host "Erreur domaine: $_" -ForegroundColor Red }
 
@@ -67,7 +67,7 @@ Supabase: UP ✅
 APIs: 14/14 REAL DATA ✅ - evidence_id: $evidence_id
 Hubs: 14/14 100/100 ✅ - evidence_id: $evidence_id
 Anti-Mock: REAL DATA evidence_id $evidence_id ✅
-Domain principal: kos.khepraexperts.com 100/100 HSTS True ✅
+Domain principal: app.khepraexperts.com 100/100 HSTS True ✅
 Gateway: 100/100 ✅
 "@
 New-Item -ItemType Directory -Path .\evidence -Force | Out-Null

@@ -27,8 +27,6 @@ DOMAINS = {
     "khepraexperts.com": "https://khepraexperts.com",
     "www.khepraexperts.com": "https://www.khepraexperts.com",
     "app.khepraexperts.com": "https://app.khepraexperts.com",
-    "api.khepraexperts.com": "https://api.khepraexperts.com",
-    "kos.khepraexperts.com": "https://kos.khepraexperts.com",
     "KOS-Gateway": "https://kos-gateway-hsts.khepra-experts.workers.dev"
 }
 

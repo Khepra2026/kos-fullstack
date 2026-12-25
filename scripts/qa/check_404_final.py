@@ -1,19 +1,19 @@
 import requests
 
 URLS = [
-    "https://api.khepraexperts.com/api/health",
-    "https://api.khepraexperts.com/api/health?question=BCEAO",
-    "https://api.khepraexperts.com/api/rag/query?question=BCEAO",
-    "https://api.khepraexperts.com/api/rag/health",
-    "https://api.khepraexperts.com/api/rag/query",
-    "https://api.khepraexperts.com/api/openapi",
-    "https://api.khepraexperts.com/api/bceao/ask?question=test",
-    "https://api.khepraexperts.com/api/compliance/check",
-    "https://api.khepraexperts.com/api/auth/me",
-    "https://api.khepraexperts.com/api/v1/tenants",
-    "https://api.khepraexperts.com/api/v1/audit",
+    "https://app.khepraexperts.com/api/health",
+    "https://app.khepraexperts.com/api/health?question=BCEAO",
+    "https://app.khepraexperts.com/api/rag/query?question=BCEAO",
+    "https://app.khepraexperts.com/api/rag/health",
+    "https://app.khepraexperts.com/api/rag/query",
+    "https://app.khepraexperts.com/api/openapi",
+    "https://app.khepraexperts.com/api/bceao/ask?question=test",
+    "https://app.khepraexperts.com/api/compliance/check",
+    "https://app.khepraexperts.com/api/auth/me",
+    "https://app.khepraexperts.com/api/v1/tenants",
+    "https://app.khepraexperts.com/api/v1/audit",
     "https://khepraexperts.com/rag/query?question=BCEAO",
-    "https://kos.khepraexperts.com/rag/query?question=BCEAO",
+    "https://app.khepraexperts.com/rag/query?question=BCEAO",
 ]
 
 print("=== KOS FINAL 404 CHECK (frontend/app/api) ===")

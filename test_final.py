@@ -1,10 +1,9 @@
 import requests
 urls=[
     'https://khepraexperts.com/',
-    'https://kos.khepraexperts.com/',
-    'https://api.khepraexperts.com/',
+    'https://app.khepraexperts.com/',
     'https://kos-gateway-prod.khepra-experts.workers.dev',
-    'https://kos.khepraexperts.com/api/cron/bceao'
+    'https://app.khepraexperts.com/api/cron/bceao'
 ]
 for u in urls:
     try:

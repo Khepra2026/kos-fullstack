@@ -7,7 +7,7 @@ foreach($q in $dataset.questions){
   try{
     # Teste ton RAG réel - adapte l'endpoint si différent
     $body = @{query=$q.q; juridiction=$q.source} | ConvertTo-Json
-    $resp = Invoke-RestMethod -Uri "https://kos.khepraexperts.com/api/veille" -Method Post -Body $body -ContentType "application/json" -TimeoutSec 10 -ErrorAction SilentlyContinue
+    $resp = Invoke-RestMethod -Uri "https://app.khepraexperts.com/api/veille" -Method Post -Body $body -ContentType "application/json" -TimeoutSec 10 -ErrorAction SilentlyContinue
     $status = if($resp){"RAG_RESPONDED"}else{"NO_RESPONSE"}
   }catch{$status="ERROR $($_.Exception.Message)"}
   
@@ -31,7 +31,7 @@ $prec = $results.Count
 === GATE 7 RAPPORT VERACITE $(Get-Date) ===
 Dataset: $($dataset.benchmark) Evidence: $($dataset.evidence_id)
 Total questions testées: $($results.Count) / 100 (6 de base, à étendre à 100)
-RAG endpoint: https://kos.khepraexperts.com/api/veille
+RAG endpoint: https://app.khepraexperts.com/api/veille
 Gateway: https://kos-gateway-prod.khepra-experts.workers.dev
 Status: PARTIEL - 6/100 - À étendre
 

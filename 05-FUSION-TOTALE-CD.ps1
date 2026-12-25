@@ -76,7 +76,7 @@ if(!(Test-Path ".vercel")){
   npx vercel link --project $KeepProject --token $VercelToken --yes
 }
 
-$domains = @("khepraexperts.com","app.khepraexperts.com","kos.khepraexperts.com","api.khepraexperts.com")
+$domains = @("khepraexperts.com","app.khepraexperts.com")
 foreach($dom in $domains){
   try {
     Write-Host "Ajout domaine $dom sur $KeepProject..." -NoNewline
@@ -94,7 +94,7 @@ npx vercel --prod --token $VercelToken --yes
 # 6. HEALTH CHECK
 Write-Host "`n5. Health check..." -ForegroundColor Yellow
 Start-Sleep -Seconds 10
-$checks = @("https://khepraexperts.com/api/health","https://app.khepraexperts.com/api/health","https://api.khepraexperts.com/health","https://kos.khepraexperts.com/health")
+$checks = @("https://khepraexperts.com/api/health","https://app.khepraexperts.com/api/health")
 foreach($url in $checks){
   try{
     $r = Invoke-WebRequest -Uri $url -Method Get -TimeoutSec 10 -ErrorAction SilentlyContinue

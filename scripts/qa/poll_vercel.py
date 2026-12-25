@@ -4,10 +4,10 @@ from datetime import datetime
 import requests
 
 URLS = [
-    "https://api.khepraexperts.com/health",
-    "https://api.khepraexperts.com/rag/query?question=test",
-    "https://api.khepraexperts.com/rag/health",
-    "https://api.khepraexperts.com/openapi.json"
+    "https://app.khepraexperts.com/health",
+    "https://app.khepraexperts.com/rag/query?question=test",
+    "https://app.khepraexperts.com/rag/health",
+    "https://app.khepraexperts.com/api/health"
 ]
 
 print(f"Polling Vercel deploy {datetime.now()} - Ctrl+C pour stop")
