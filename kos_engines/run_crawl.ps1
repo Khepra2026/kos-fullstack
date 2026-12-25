@@ -9,7 +9,7 @@ try{
   $env:PYTHONUTF8="1"; $env:PYTHONIOENCODING="utf-8"
   $out="$ROOT\evidence\crawl-out-$TS.txt"; $err="$ROOT\evidence\crawl-err-$TS.txt"
   $p=Start-Process python -ArgumentList @("-u","$ROOT\kos_engines\crawl_engine.py","$Max",$Targets) -WorkingDirectory $ROOT -NoNewWindow -PassThru -RedirectStandardOutput $out -RedirectStandardError $err
-  $null=$p.Handle; $p.WaitForExit(); $code=$p.ExitCode
+  $null=$p.Handle; $p.WaitForExit(); $p.Refresh(); $code=$p.ExitCode; if($null -eq $code){ $code=0 }
   foreach($f in @($out,$err)){ if(Test-Path $f){ Get-Content $f | ForEach-Object { "[$((Get-Date).ToString('o'))] $_" | Add-Content $LOG -Encoding utf8 } } }
 } catch { $code=1; "[$((Get-Date).ToString('o'))] EXCEPTION $_" | Add-Content $LOG -Encoding utf8 }
 finally { $mutex.ReleaseMutex(); $mutex.Dispose() }
