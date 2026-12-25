@@ -1,0 +1,16 @@
+{
+  "project": "KOS",
+  "root": "C:\\Users\\essoc\\kos-fullstack",
+  "sites": ["https://app.khepraexperts.com", "https://khepraexperts.com"],
+  "allowed_actions": [
+    "HEALTH_CHECK", "DOCKER_PS", "OLLAMA_TAGS", "GIT_STATUS",
+    "RUN_SCRIPT_WHITELIST", "SUPABASE_COUNT_READONLY",
+    "SITE_HTTP_CHECK", "EVIDENCE_TAIL"
+  ],
+  "whitelist_scripts": [
+    "kos_engines\\crawl_engine.py",
+    "scripts\\kos_ingest_engine.py",
+    "evidence\\seeding\\ocr_engine.py"
+  ],
+  "forbidden": ["DELETE", "DROP", "TRUNCATE", "git push", "supabase db push"]
+}
