@@ -29,3 +29,10 @@ supabase/.temp/
 
 # TypeScript incremental build cache
 *.tsbuildinfo
+# KOS runtime local - jamais versionne
+evidence/
+reports/
+*.bak-*
+bridge/evidence/
+bridge/outbox/
+*.pyc
